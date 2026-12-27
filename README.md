@@ -37,5 +37,6 @@ The login shell becomes `/run/current-system/sw/bin/bash`, and the old
 ## Update
 
 ```sh
+nix-switch    # rebuild this machine from the current flake.lock
 nix-upgrade   # update flake.lock and rebuild this machine
 ```
