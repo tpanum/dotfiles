@@ -19,6 +19,11 @@
     };
     # Newer Claude Code releases than nixpkgs.
     claude-code.url = "github:sadjow/claude-code-nix";
+    # `rex` command, prebuilt by the vendor (nixpkgs' rex is another program).
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ nixpkgs, home-manager, nix-darwin, ... }:
@@ -51,7 +56,12 @@
         modules = [
           home-manager.darwinModules.home-manager
           inputs.mac-app-util.darwinModules.default
-          { home-manager.sharedModules = [ inputs.mac-app-util.homeManagerModules.default ]; }
+          {
+            home-manager.sharedModules = [
+              inputs.mac-app-util.homeManagerModules.default
+              inputs.rex.homeManagerModules.default
+            ];
+          }
           common
           ./hosts/macbook
         ];

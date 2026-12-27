@@ -7,6 +7,7 @@
     # resolve to it ahead of the BSD (macOS) or GNU (NixOS) versions.
     uutils-coreutils-noprefix
     curl
+    entr
     fd
     htop
     jq
@@ -28,10 +29,12 @@
 
     # cloud
     gh
+    google-cloud-sdk # gcloud
     hcloud
     k9s
     kubectl
     kubernetes-helm
+    wrangler # Cloudflare CLI (R2 buckets, Workers)
 
     # rust
     cargo
@@ -55,6 +58,7 @@
 
     # build & data
     just
+    postgresql
     protobuf
     sqlite
 
